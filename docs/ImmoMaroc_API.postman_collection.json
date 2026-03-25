@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "ImmoMaroc API",
+    "description": "Collection complète de l'API ImmoMaroc",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api" },
+    { "key": "token",    "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\": \"admin@immomaroc.ma\", \"password\": \"Admin@1234\"}" }
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"name\": \"Test User\", \"email\": \"test@test.com\", \"password\": \"Test@1234\", \"password_confirmation\": \"Test@1234\", \"role\": \"client\"}" }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/auth/me",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Accept", "value": "application/json" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "List Properties",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/properties?listing_type=sale&city=Casablanca&page=1",
+              "query": [
+                { "key": "listing_type", "value": "sale" },
+                { "key": "city", "value": "Casablanca" },
+                { "key": "min_price", "value": "", "disabled": true },
+                { "key": "max_price", "value": "", "disabled": true },
+                { "key": "bedrooms", "value": "", "disabled": true },
+                { "key": "property_type", "value": "", "disabled": true },
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "12" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Featured Properties",
+          "request": { "method": "GET", "url": "{{base_url}}/properties/featured" }
+        },
+        {
+          "name": "Get Property",
+          "request": { "method": "GET", "url": "{{base_url}}/properties/1" }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/stats",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Approve Property",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/admin/properties/1/approve",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/users?role=agent",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "Send Bulk Email",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/admin/bulk-email",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"subject\": \"Nouveau bien disponible\", \"body\": \"Bonjour, nous avons de nouvelles annonces pour vous !\", \"recipient_roles\": [\"client\"]}" }
+          }
+        }
+      ]
+    }
+  ]
+}
